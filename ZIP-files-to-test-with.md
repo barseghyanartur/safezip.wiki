@@ -1,5 +1,3 @@
-Source: https://github.com/tonyrla/DefuseZip/tree/main/tests/example_zips
-
 **DO THIS IN DOCKER ONLY!**
 
 Easiest way to do this, from project root:
