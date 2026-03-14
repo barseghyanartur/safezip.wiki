@@ -1,11 +1,11 @@
 > [!IMPORTANT] 
-> For security reasons, it's recommended to test malicious files in Docker only.
+> For security reasons, it's recommended to test malicious files in a Docker environment.
 > 
 > The steps below provide the fastest and easiest way to do so.
 > 
 > Steps 0 and 1 are preparatory and happen on your host system.
 > 
-> Steps 2, 3 and 4 happen inside a Docker container.
+> Steps 2 through 5 happen inside the isolated Docker container.
 
 ## 0. Clone and enter the project directory
 
