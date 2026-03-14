@@ -1,14 +1,27 @@
-**DO THIS IN DOCKER ONLY!**
+> [!IMPORTANT] 
+> For security reasons, it's recommended to test malicious files in Docker-only.
+> 
+> The steps below provide the fastest and easiest way to do so.
+> 
+> Steps 0 and 1 are preparatory and happen on your host system.
+> 
+> Steps 2, 3 and 4 happen inside a Docker container.
 
-Easiest way to do this, from project root:
+## 0. Clone and enter the project directory
 
-## 1. Go to Docker shell:
+```shell
+git clone https://github.com/barseghyanartur/safezip.git && cd safezip
+```
+
+## 1. Launch the Docker shell
 
 ```shell
 make shell
 ```
 
-## 2. Download the harmful ZIP files:
+## 2. Download the harmful ZIP files
+
+*Inside the Docker container*
 
 ```shell
 curl -kLO https://github.com/user-attachments/files/26000278/big_zipbomb.zip
@@ -16,13 +29,19 @@ curl -kLO https://github.com/user-attachments/files/26000277/huge_zipbomb.zip
 curl -kLO https://github.com/user-attachments/files/26000276/zblg_BAMSOFTWARE.zip
 ```
 
-## 3. Run Python
+## 3. Start Python (via `uv`)
+
+*Inside the Docker container*
 
 ```shell
 uv run python
 ```
 
-## 4. Extract using safezip:
+## 4. Attempt extraction using `safezip`
+
+*Inside the Docker container*
+
+Copy and paste this into your Python prompt:
 
 ```python
 from safezip import safe_extract
@@ -32,7 +51,17 @@ safe_extract("/app/huge_zipbomb.zip", "/app/output", recursive=True)
 safe_extract("/app/zblg_BAMSOFTWARE.zip", "/app/output", recursive=True)
 ```
 
-## 5. Output:
+## 5. Expected output
+
+### TL;DR
+
+`safezip` will proactively terminate the extraction and raise specific security exceptions:
+
+- `CompressionRatioError`: Triggered when a file expands too much (e.g., 550:1 ratio), preventing disk exhaustion.
+- `NestingDepthError`: Triggered when an archive contains too many layers of nested zips (Recursive Zip Bomb).
+- `FileCountExceededError`: Triggered when an archive contains an unreasonable number of files (e.g., 65,000+), preventing inode exhaustion.
+
+### Longer verbose outputs
 
 **big_zipbomb.zip:**
 
