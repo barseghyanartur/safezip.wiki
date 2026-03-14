@@ -13,9 +13,9 @@ make shell
 ## 2. Download the harmful ZIP files:
 
 ```shell
-curl -kLO https://github.com/tonyrla/DefuseZip/raw/refs/heads/main/tests/example_zips/big_zipbomb.zip
-curl -kLO https://github.com/tonyrla/DefuseZip/raw/refs/heads/main/tests/example_zips/huge_zipbomb.zip
-curl -kLO https://github.com/tonyrla/DefuseZip/raw/refs/heads/main/tests/example_zips/zblg_BAMSOFTWARE.zip
+curl -kLO https://github.com/user-attachments/files/26000278/big_zipbomb.zip
+curl -kLO https://github.com/user-attachments/files/26000277/huge_zipbomb.zip
+curl -kLO https://github.com/user-attachments/files/26000276/zblg_BAMSOFTWARE.zip
 ```
 
 ## 3. Run Python
