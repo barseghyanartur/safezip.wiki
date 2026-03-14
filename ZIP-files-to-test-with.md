@@ -1,5 +1,5 @@
 > [!IMPORTANT] 
-> For security reasons, it's recommended to test malicious files in Docker-only.
+> For security reasons, it's recommended to test malicious files in Docker only.
 > 
 > The steps below provide the fastest and easiest way to do so.
 > 
